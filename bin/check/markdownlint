@@ -6,9 +6,6 @@
 
 set -euo pipefail
 
-# shellcheck source=bin/lib/filelike
-source "$(dirname "${BASH_SOURCE[0]}")/../lib/filelike"
-
 CONFIG='
 # no-inline-html
 MD033: false

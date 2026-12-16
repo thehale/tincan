@@ -18,10 +18,8 @@ when it is something a person runs by hand.
 ## Steps
 
 1. Add the tool to `mise.toml`, where the commented example sits.
-2. Add a `check` line to each list in `bin/ci`: the gating command under the
-   `else` branch, and the fixing command under `--fix` if the tool can fix
-   what it finds. Name it `"Category: Action"`, matching the ones already
-   there.
+2. Add the check to `bin/ci`, following the ones already there, with a fixer
+   if the tool can fix what it finds.
 3. Run `bin/ci` and read the summary.
 
 A one-line command can sit inline in `bin/ci`. Anything that needs a config
@@ -38,9 +36,8 @@ Follow `bin/check/markdownlint` for a check that carries configuration. It write
 the config to a temporary directory, passes it to the tool, and removes it on
 exit, so no dotfile lands in a repository built from this template.
 
-Take the file list from `filelike`, sourced from `bin/lib/filelike`, rather
-than globbing. It reads what git tracks, drops deleted files, and skips
-`vendor/`.
+Take the file list from `filelike`, which mise installs, rather than
+globbing. It reads what git tracks, drops deleted files, and skips `vendor/`.
 
 Accept `--fix` when the tool can fix what it reports.
 
@@ -51,4 +48,4 @@ A script with logic of its own gets a bats suite at
 A wrapper that writes a config and hands off to its tool does not, since the
 suite would be testing the tool. The suites run from `BATS_TEST_TMPDIR`, so a
 test builds whatever files or repository it needs and leaves this one alone.
-`bin/ci` runs them as the `Bash: Test` check.
+`bin/ci` runs them.

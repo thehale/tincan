@@ -11,6 +11,7 @@ PATHS=(
 )
 
 CONFIG='
+line_ending: lf
 formatter:
   type: basic
   retain_line_breaks_single: true
