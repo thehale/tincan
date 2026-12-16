@@ -2,35 +2,49 @@
 # Copyright (c) 2026 Joseph Hale
 # SPDX-License-Identifier: MPL-2.0
 
-setup() {
-	REPO="$(cd "$BATS_TEST_DIRNAME/../.." && pwd)"
-	PUBLISH="$REPO/bin/publish"
-
+setup_file() {
 	unset "${!GIT_@}"
 	unset CI
 
-	cd "${BATS_TEST_TMPDIR:?}"
+	cd "${BATS_FILE_TMPDIR:?}"
+	start_workstation
+	commit_release
+	share_release
+}
 
+start_workstation() {
 	git init --quiet --initial-branch main workstation
 	cd workstation
 	git config user.email "release@example.com"
 	git config user.name "Release"
+}
 
+commit_release() {
 	mkdir bin
 	passing_checks
 
 	git add --all
 	git commit --quiet --message "Release"
 	git tag --annotate v1.0.0 --message "v1.0.0"
-
-	git init --quiet --bare --initial-branch main ../origin.git
-	git remote add origin ../origin.git
-	git --git-dir ../origin.git fetch --quiet "$PWD" 'refs/*:refs/*'
 }
 
 passing_checks() {
 	printf '#!/usr/bin/env bash\nexit 0\n' >bin/ci
 	chmod +x bin/ci
+}
+
+share_release() {
+	git init --quiet --bare --initial-branch main ../origin.git
+	git remote add origin ../origin.git
+	git --git-dir ../origin.git fetch --quiet "$PWD" 'refs/*:refs/*'
+}
+
+setup() {
+	REPO="$(cd "$BATS_TEST_DIRNAME/../.." && pwd)"
+	PUBLISH="$REPO/bin/publish"
+
+	cp -R "$BATS_FILE_TMPDIR/." "${BATS_TEST_TMPDIR:?}"
+	cd "$BATS_TEST_TMPDIR/workstation"
 }
 
 origin_tags() {

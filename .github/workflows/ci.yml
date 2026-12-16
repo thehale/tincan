@@ -23,9 +23,7 @@ jobs:
       - name: Cache tools
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
-            ~/.local/share/mise/installs
-            ~/.cache/mise
+          path: ~/.local/share/mise/installs
           key: mise-${{ runner.os }}-${{ hashFiles('mise.toml') }}
           restore-keys: |
             mise-${{ runner.os }}-
@@ -35,7 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           bin/setup
-          echo "$HOME/.local/share/mise/bin" >> "$GITHUB_PATH"
+          mise prune --tools --yes
           echo "$HOME/.local/share/mise/shims" >> "$GITHUB_PATH"
 
       - name: CI

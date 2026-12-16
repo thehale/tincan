@@ -6,7 +6,7 @@
 
 set -euo pipefail
 
-lawyer check \
+exec lawyer check \
 	--copyright-owner "Joseph Hale" \
 	--license MPL-2.0 \
 	--exclude "**/vendor/**" \
